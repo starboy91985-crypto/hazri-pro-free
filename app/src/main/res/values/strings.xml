@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hazri Pro</string>
+    <string name="developer_by">by STARBOYZIND</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Hazri Reminders</string>
+    <string name="notif_channel_desc">Daily lunch, check-in, and shift end attendance reminders</string>
+    <string name="notif_lunch_title">Lunch Break Time</string>
+    <string name="notif_lunch_body">It is your scheduled lunch time. Enjoy your meal!</string>
+    <string name="notif_chhutti_title">Shift End / Chhutti Time</string>
+    <string name="notif_chhutti_body">Time to log your daily Hazri, In/Out time, and any overtime.</string>
+    <string name="notif_checkin_title">Duty Start Reminder</string>
+    <string name="notif_checkin_body">Your shift is starting now. Remember to log your In-Time.</string>
+
+    <!-- Themes & Header -->
+    <string name="theme_pitch_black">Pitch Black</string>
+    <string name="theme_crisp_white">Crisp White</string>
+    <string name="theme_dynamic">Dynamic</string>
+    <string name="hide_salary">Hide Salary</string>
+    <string name="show_salary">Show Salary</string>
+    <string name="settings">Settings</string>
+    <string name="premium_active">PRO ACTIVE</string>
+
+    <!-- Dashboard -->
+    <string name="monthly_dashboard">Monthly Dashboard</string>
+    <string name="net_payable">Net Payable Salary</string>
+    <string name="gross_salary">Gross Salary</string>
+    <string name="worked_hours">Worked</string>
+    <string name="ot_hours">Overtime</string>
+    <string name="full_day_pay">Full Day Pay</string>
+    <string name="half_day_pay">Half Day Pay</string>
+    <string name="ot_pay">Overtime Pay</string>
+    <string name="leaves">Leaves</string>
+    <string name="advances_udhaar">Advance / Udhaar</string>
+    <string name="tap_to_expand">Tap for breakdown</string>
+    <string name="tap_to_collapse">Tap to collapse</string>
+
+    <!-- Calendar & Legend -->
+    <string name="calendar_title">Attendance Calendar</string>
+    <string name="legend_full">Full</string>
+    <string name="legend_half">Half</string>
+    <string name="legend_ot">OT</string>
+    <string name="legend_leave">Leave</string>
+    <string name="legend_full_ot">Full+OT</string>
+    <string name="legend_half_ot">Half+OT</string>
+    <string name="calendar_hint">Tap date to log • Long press for details &amp; note</string>
+
+    <!-- Quick Actions -->
+    <string name="quick_actions">Quick Actions</string>
+    <string name="log_today">Log Today</string>
+    <string name="add_advance">Advance / Udhaar</string>
+    <string name="export_pdf">Export A4 PDF</string>
+    <string name="coin_wallet">Coins &amp; Pro</string>
+
+    <!-- Entry & Detail Sheets -->
+    <string name="in_time">In-Time (Aane ka time)</string>
+    <string name="out_time">Out-Time (Chhutti time)</string>
+    <string name="pick_time">Pick</string>
+    <string name="deduct_lunch">Deduct lunch break</string>
+    <string name="status_mode">Status</string>
+    <string name="status_auto">Auto</string>
+    <string name="note_label">Note / Remark</string>
+    <string name="note_placeholder">Add site, work, or remark…</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="edit">Edit</string>
+    <string name="overnight_hint">Overnight shift supported (Out &lt; In = next day)</string>
+    <string name="date_details">Date Details &amp; Note</string>
+    <string name="no_note">No note saved for this date.</string>
+    <string name="day_pay_breakdown">Pay Breakdown</string>
+    <string name="base_pay">Base Pay</string>
+    <string name="total_pay">Total Day Pay</string>
+
+    <!-- Advance Sheet -->
+    <string name="advance_amount">Amount (₹)</string>
+    <string name="advance_note">Reason / Note</string>
+    <string name="add">Add</string>
+    <string name="no_advances">No advances recorded this month.</string>
+
+    <!-- Coins & Premium -->
+    <string name="wallet_title">Coin Wallet &amp; 1-Day Pro</string>
+    <string name="coin_balance">Coin Balance</string>
+    <string name="watch_ad">Watch Rewarded Ad (+1.00 Coin)</string>
+    <string name="ad_loading">Loading ad…</string>
+    <string name="ad_not_ready">Ad is loading, please try again in a moment.</string>
+    <string name="unlock_premium">Unlock 24h Pro (30.00 Coins)</string>
+    <string name="premium_remaining">Pro Time Remaining</string>
+    <string name="premium_required_msg">Unlock 1-Day Pro (30.00 Coins) to export branded A4 PDFs and encrypted backups.</string>
+    <string name="save_pdf_device">Save PDF to Device</string>
+    <string name="share_pdf">Share PDF</string>
+    <string name="encrypted_backup">Export Encrypted Backup</string>
+    <string name="restore_backup">Restore Encrypted Backup</string>
+
+    <!-- Settings -->
+    <string name="worker_name">Worker Name</string>
+    <string name="shift_timings">Default Shift Timings</string>
+    <string name="lunch_time">Lunch Time</string>
+    <string name="lunch_duration">Lunch Duration (min)</string>
+    <string name="full_day_hours">Full Day Hours</string>
+    <string name="half_day_hours">Half Day Hours</string>
+    <string name="salary_rates">Salary &amp; Rate Setup</string>
+    <string name="mode_daily">Daily</string>
+    <string name="mode_monthly">Monthly</string>
+    <string name="mode_hourly">Hourly</string>
+    <string name="monthly_salary_label">Monthly Salary (₹)</string>
+    <string name="full_day_rate_label">Full Day Rate (₹)</string>
+    <string name="half_day_rate_label">Half Day Rate (₹)</string>
+    <string name="auto_half_50">Auto Half Day = 50% of Full Day</string>
+    <string name="ot_hourly_rate_label">OT Hourly Rate (₹/hr)</string>
+    <string name="ot_multiplier_label">OT Multiplier (e.g. 1.5x)</string>
+    <string name="use_ot_multiplier">Calculate OT using multiplier</string>
+    <string name="reminders_title">Smart Reminders</string>
+    <string name="lunch_reminder">Lunch Time Reminder</string>
+    <string name="chhutti_reminder">Chhutti / Shift End Reminder</string>
+    <string name="checkin_reminder">Duty Start Reminder</string>
+    <string name="notif_rationale_title">Notification Permission</string>
+    <string name="notif_rationale_body">Allow notifications so Hazri Pro can remind you at Lunch Time and Chhutti Time to log your attendance.</string>
+    <string name="allow">Allow</string>
+    <string name="security_title">Security &amp; Language</string>
+    <string name="app_lock_biometric">Biometric / PIN App Lock</string>
+    <string name="set_pin">Set 4-Digit Fallback PIN</string>
+    <string name="language">Language / भाषा</string>
+    <string name="view_terms">Terms &amp; Privacy Policy</string>
+
+    <!-- Terms & Lock -->
+    <string name="terms_title">Terms &amp; Privacy Policy</string>
+    <string name="terms_body">Welcome to Hazri Pro by STARBOYZIND.\n\n1. Local-First Privacy: All your attendance logs, shift timings, salary rates, advances, and notes are stored locally on your device. Sensitive wallet and Pro timer state are encrypted with Android Keystore.\n\n2. Anti-Screenshot Security: To protect salary privacy and Pro export integrity, screenshots and screen recording are permanently disabled inside the app.\n\n3. Rewarded Ads: Watching optional Google AdMob rewarded ads earns 1.00 coin per completed ad. 30.00 coins unlock 24 hours of Pro features (ad-free use, A4 PDF export, encrypted backup).\n\n4. Calculations: Attendance and salary totals are calculated from the timings and rates you configure. Please verify exported PDF reports before submitting payroll.</string>
+    <string name="i_agree_terms">I agree to the Terms &amp; Conditions and Privacy Policy</string>
+    <string name="continue_btn">Continue to Hazri Pro</string>
+    <string name="unlock_app">Unlock Hazri Pro</string>
+    <string name="use_biometric">Use Fingerprint / Face</string>
+    <string name="enter_pin">Enter 4-Digit PIN</string>
+    <string name="wrong_pin">Incorrect PIN</string>
+</resources>

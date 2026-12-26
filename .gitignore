@@ -1,0 +1,23 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+
+# Local IDE & SDK paths
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Keystores & Signing Secrets (NEVER commit!)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+
+# Encrypted backup test files
+*.hazri
+*.pdf

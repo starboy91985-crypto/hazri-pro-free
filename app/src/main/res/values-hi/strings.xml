@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">हाज़िरी प्रो</string>
+    <string name="developer_by">STARBOYZIND द्वारा</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">हाज़िरी रिमाइंडर</string>
+    <string name="notif_channel_desc">लंच, ड्यूटी शुरू और छुट्टी के समय की दैनिक याद दिलाने वाली सूचनाएं</string>
+    <string name="notif_lunch_title">लंच ब्रेक का समय</string>
+    <string name="notif_lunch_body">आपका लंच टाइम हो गया है। आराम से खाना खाएं!</string>
+    <string name="notif_chhutti_title">छुट्टी / शिफ्ट समाप्ति समय</string>
+    <string name="notif_chhutti_body">अपनी आज की हाज़िरी, आने-जाने का समय और ओवरटाइम दर्ज करें।</string>
+    <string name="notif_checkin_title">ड्यूटी शुरू रिमाइंडर</string>
+    <string name="notif_checkin_body">आपकी शिफ्ट शुरू हो रही है। आने का समय (In-Time) दर्ज करना न भूलें।</string>
+
+    <!-- Themes & Header -->
+    <string name="theme_pitch_black">पिच ब्लैक</string>
+    <string name="theme_crisp_white">क्रिस्प व्हाइट</string>
+    <string name="theme_dynamic">डायनामिक</string>
+    <string name="hide_salary">सैलरी छुपाएं</string>
+    <string name="show_salary">सैलरी दिखाएं</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="premium_active">प्रो सक्रिय</string>
+
+    <!-- Dashboard -->
+    <string name="monthly_dashboard">मासिक डैशबोर्ड</string>
+    <string name="net_payable">कुल देय सैलरी</string>
+    <string name="gross_salary">कुल कमाई</string>
+    <string name="worked_hours">कुल काम</string>
+    <string name="ot_hours">ओवरटाइम</string>
+    <string name="full_day_pay">फुल डे कमाई</string>
+    <string name="half_day_pay">हाफ डे कमाई</string>
+    <string name="ot_pay">ओवरटाइम कमाई</string>
+    <string name="leaves">छुट्टियां</string>
+    <string name="advances_udhaar">एडवांस / उधार</string>
+    <string name="tap_to_expand">विस्तार के लिए टैप करें</string>
+    <string name="tap_to_collapse">बंद करने के लिए टैप करें</string>
+
+    <!-- Calendar & Legend -->
+    <string name="calendar_title">हाज़िरी कैलेंडर</string>
+    <string name="legend_full">फुल</string>
+    <string name="legend_half">हाफ</string>
+    <string name="legend_ot">ओटी</string>
+    <string name="legend_leave">छुट्टी</string>
+    <string name="legend_full_ot">फुल+ओटी</string>
+    <string name="legend_half_ot">हाफ+ओटी</string>
+    <string name="calendar_hint">एंट्री के लिए टैप करें • नोट व विवरण के लिए दबाए रखें</string>
+
+    <!-- Quick Actions -->
+    <string name="quick_actions">त्वरित कार्य</string>
+    <string name="log_today">आज की हाज़िरी</string>
+    <string name="add_advance">एडवांस / उधार</string>
+    <string name="export_pdf">A4 PDF एक्सपोर्ट</string>
+    <string name="coin_wallet">कॉइन और प्रो</string>
+
+    <!-- Entry & Detail Sheets -->
+    <string name="in_time">आने का समय (In-Time)</string>
+    <string name="out_time">छुट्टी का समय (Out-Time)</string>
+    <string name="pick_time">चुनें</string>
+    <string name="deduct_lunch">लंच ब्रेक घटाएं</string>
+    <string name="status_mode">स्थिति</string>
+    <string name="status_auto">ऑटो</string>
+    <string name="note_label">नोट / टिप्पणी</string>
+    <string name="note_placeholder">साइट, काम या टिप्पणी लिखें…</string>
+    <string name="save">सेव करें</string>
+    <string name="delete">हटाएं</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="edit">संपादित करें</string>
+    <string name="overnight_hint">नाइट शिफ्ट समर्थित (Out &lt; In = अगला दिन)</string>
+    <string name="date_details">तारीख विवरण और नोट</string>
+    <string name="no_note">इस तारीख के लिए कोई नोट सेव नहीं है।</string>
+    <string name="day_pay_breakdown">दिन की कमाई का विवरण</string>
+    <string name="base_pay">बेस पे</string>
+    <string name="total_pay">कुल दिन की कमाई</string>
+
+    <!-- Advance Sheet -->
+    <string name="advance_amount">राशि (₹)</string>
+    <string name="advance_note">कारण / नोट</string>
+    <string name="add">जोड़ें</string>
+    <string name="no_advances">इस महीने कोई एडवांस दर्ज नहीं है।</string>
+
+    <!-- Coins & Premium -->
+    <string name="wallet_title">कॉइन वॉलेट और 1-दिन प्रो</string>
+    <string name="coin_balance">कॉइन बैलेंस</string>
+    <string name="watch_ad">विज्ञापन देखें (+1.00 कॉइन)</string>
+    <string name="ad_loading">विज्ञापन लोड हो रहा है…</string>
+    <string name="ad_not_ready">विज्ञापन लोड हो रहा है, कृपया कुछ सेकंड में प्रयास करें।</string>
+    <string name="unlock_premium">24 घंटे प्रो अनलॉक करें (30.00 कॉइन)</string>
+    <string name="premium_remaining">प्रो समय शेष</string>
+    <string name="premium_required_msg">ब्रांडेड A4 PDF और एन्क्रिप्टेड बैकअप के लिए 1-दिन प्रो (30.00 कॉइन) अनलॉक करें।</string>
+    <string name="save_pdf_device">PDF डिवाइस में सेव करें</string>
+    <string name="share_pdf">PDF शेयर करें</string>
+    <string name="encrypted_backup">एन्क्रिप्टेड बैकअप सेव करें</string>
+    <string name="restore_backup">बैकअप रीस्टोर करें</string>
+
+    <!-- Settings -->
+    <string name="worker_name">कर्मचारी का नाम</string>
+    <string name="shift_timings">डिफ़ॉल्ट शिफ्ट समय</string>
+    <string name="lunch_time">लंच का समय</string>
+    <string name="lunch_duration">लंच अवधि (मिनट)</string>
+    <string name="full_day_hours">फुल डे घंटे</string>
+    <string name="half_day_hours">हाफ डे घंटे</string>
+    <string name="salary_rates">सैलरी और रेट सेटअप</string>
+    <string name="mode_daily">दैनिक</string>
+    <string name="mode_monthly">मासिक</string>
+    <string name="mode_hourly">प्रति घंटा</string>
+    <string name="monthly_salary_label">मासिक सैलरी (₹)</string>
+    <string name="full_day_rate_label">फुल डे रेट (₹)</string>
+    <string name="half_day_rate_label">हाफ डे रेट (₹)</string>
+    <string name="auto_half_50">ऑटो हाफ डे = फुल डे का 50%</string>
+    <string name="ot_hourly_rate_label">OT प्रति घंटा रेट (₹/hr)</string>
+    <string name="ot_multiplier_label">OT गुणक (जैसे 1.5x)</string>
+    <string name="use_ot_multiplier">गुणक से OT की गणना करें</string>
+    <string name="reminders_title">स्मार्ट रिमाइंडर</string>
+    <string name="lunch_reminder">लंच टाइम रिमाइंडर</string>
+    <string name="chhutti_reminder">छुट्टी / शिफ्ट समाप्ति रिमाइंडर</string>
+    <string name="checkin_reminder">ड्यूटी शुरू रिमाइंडर</string>
+    <string name="notif_rationale_title">नोटिफिकेशन अनुमति</string>
+    <string name="notif_rationale_body">लंच टाइम और छुट्टी टाइम पर हाज़िरी याद दिलाने के लिए नोटिफिकेशन की अनुमति दें।</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="security_title">सुरक्षा और भाषा</string>
+    <string name="app_lock_biometric">बायोमेट्रिक / PIN ऐप लॉक</string>
+    <string name="set_pin">4-अंकों का बैकअप PIN सेट करें</string>
+    <string name="language">भाषा / Language</string>
+    <string name="view_terms">नियम और गोपनीयता नीति</string>
+
+    <!-- Terms & Lock -->
+    <string name="terms_title">नियम, शर्तें और गोपनीयता नीति</string>
+    <string name="terms_body">STARBOYZIND के हाज़िरी प्रो में आपका स्वागत है।\n\n1. लोकल गोपनीयता: आपकी सभी हाज़िरी, शिफ्ट समय, सैलरी रेट, एडवांस और नोट्स आपके डिवाइस में ही सुरक्षित रहते हैं। कॉइन वॉलेट और प्रो टाइमर Android Keystore से एन्क्रिप्टेड हैं।\n\n2. एंटी-स्क्रीनशॉट सुरक्षा: आपकी सैलरी की गोपनीयता और प्रो एक्सपोर्ट सुरक्षा के लिए ऐप में स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग स्थायी रूप से बंद हैं।\n\n3. रिवॉर्ड विज्ञापन: Google AdMob रिवॉर्ड विज्ञापन देखने पर प्रति विज्ञापन 1.00 कॉइन मिलता है। 30.00 कॉइन से 24 घंटे के लिए प्रो सुविधाएं (बिना विज्ञापन, A4 PDF एक्सपोर्ट, एन्क्रिप्टेड बैकअप) अनलॉक होती हैं।\n\n4. गणना: सैलरी की गणना आपके द्वारा सेट किए गए समय और रेट के आधार पर होती है।</string>
+    <string name="i_agree_terms">मैं नियम, शर्तों और गोपनीयता नीति से सहमत हूँ</string>
+    <string name="continue_btn">हाज़िरी प्रो शुरू करें</string>
+    <string name="unlock_app">हाज़िरी प्रो अनलॉक करें</string>
+    <string name="use_biometric">फिंगरप्रिंट / फेस अनलॉक</string>
+    <string name="enter_pin">4-अंकों का PIN दर्ज करें</string>
+    <string name="wrong_pin">गलत PIN</string>
+</resources>
