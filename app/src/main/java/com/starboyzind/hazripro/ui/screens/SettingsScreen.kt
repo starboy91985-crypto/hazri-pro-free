@@ -60,7 +60,10 @@ import com.starboyzind.hazripro.ui.theme.LocalHazriColors
 fun SettingsScreen(
     settings: UserSettingsEntity,
     secureStorage: SecureStorage,
+    isCheckingUpdate: Boolean,
     onUpdateSettings: ((UserSettingsEntity) -> UserSettingsEntity) -> Unit,
+    onCheckUpdates: () -> Unit,
+    onOpenWelcome: () -> Unit,
     onOpenTerms: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -406,6 +409,24 @@ fun SettingsScreen(
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
+            OutlinedButton(
+                onClick = onCheckUpdates,
+                enabled = !isCheckingUpdate,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text(
+                    text = if (isCheckingUpdate) {
+                        stringResource(R.string.checking_updates)
+                    } else {
+                        "${stringResource(R.string.check_updates)} (v${com.starboyzind.hazripro.BuildConfig.VERSION_NAME})"
+                    }
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            TextButton(onClick = onOpenWelcome, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.view_welcome))
+            }
             TextButton(onClick = onOpenTerms, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.view_terms))
             }

@@ -133,4 +133,31 @@
     <string name="use_biometric">फिंगरप्रिंट / फेस अनलॉक</string>
     <string name="enter_pin">4-अंकों का PIN दर्ज करें</string>
     <string name="wrong_pin">गलत PIN</string>
+
+    <!-- v2.0.0 Loading, Welcome, Home Stats & In-App Updates -->
+    <string name="loading_subtitle">एन्क्रिप्टेड वॉल्ट और हाज़िरी इंजन शुरू हो रहा है…</string>
+    <string name="skip">छोड़ें</string>
+    <string name="next_btn">आगे</string>
+    <string name="back_btn">पीछे</string>
+    <string name="get_started">शुरू करें</string>
+    <string name="welcome_title_1">स्मार्ट शिफ्ट और कैलेंडर</string>
+    <string name="welcome_desc_1">आने-जाने का समय, नाइट शिफ्ट, नोट्स और ऑटो कलर-ब्लेंडिंग के साथ रोज़ की हाज़िरी दर्ज करें।</string>
+    <string name="welcome_title_2">ऑटो सैलरी और OT इंजन</string>
+    <string name="welcome_desc_2">फुल डे, हाफ डे, ओवरटाइम और एडवांस/उधार की अलग गणना और कुल देय सैलरी।</string>
+    <string name="welcome_title_3">A4 PDF और AES-256-GCM सुरक्षा</string>
+    <string name="welcome_desc_3">मुफ्त ब्रांडेड A4 PDF एक्सपोर्ट, FLAG_SECURE स्क्रीनशॉट लॉक, बायोमेट्रिक लॉक और एन्क्रिप्टेड बैकअप।</string>
+    <string name="welcome_title_4">फास्ट और इन-ऐप अपडेट</string>
+    <string name="welcome_desc_4">100% मुफ्त, बिना विज्ञापन, हिंदी/अंग्रेज़ी भाषा और नए वर्ज़न आने पर तुरंत इन-ऐप अपडेट अलर्ट।</string>
+    <string name="present_days">उपस्थित</string>
+    <string name="avg_daily">औसत/दिन</string>
+    <string name="update_available_title">नया अपडेट उपलब्ध है</string>
+    <string name="whats_new">नया क्या है</string>
+    <string name="update_default_notes">परफॉर्मेंस सुधार, नया UI और बग फिक्स।</string>
+    <string name="download_update">अपडेट डाउनलोड करें</string>
+    <string name="later">बाद में</string>
+    <string name="check_updates">अपडेट चेक करें</string>
+    <string name="checking_updates">जाँच हो रही है…</string>
+    <string name="up_to_date">आप सबसे नए वर्ज़न पर हैं!</string>
+    <string name="view_welcome">वेलकम गाइड देखें</string>
+    <string name="update_banner_tap">डाउनलोड करने के लिए टैप करें</string>
 </resources>

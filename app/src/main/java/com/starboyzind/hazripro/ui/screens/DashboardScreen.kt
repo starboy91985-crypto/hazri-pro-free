@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Today
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -63,6 +64,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import com.starboyzind.hazripro.AppConfig
+import com.starboyzind.hazripro.BuildConfig
 import com.starboyzind.hazripro.R
 import com.starboyzind.hazripro.data.db.AttendanceEntity
 import com.starboyzind.hazripro.data.db.UserSettingsEntity
@@ -73,6 +75,7 @@ import com.starboyzind.hazripro.domain.SalaryCalculator
 import com.starboyzind.hazripro.ui.components.LayeredContainer
 import com.starboyzind.hazripro.ui.theme.LocalHazriColors
 import com.starboyzind.hazripro.ui.theme.StatusColors
+import com.starboyzind.hazripro.update.AppUpdateInfo
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -85,6 +88,7 @@ fun DashboardScreen(
     settings: UserSettingsEntity,
     records: Map<Long, AttendanceEntity>,
     summary: MonthlySummary,
+    availableUpdate: AppUpdateInfo?,
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onThemeChange: (ThemeMode) -> Unit,
@@ -93,7 +97,8 @@ fun DashboardScreen(
     onTapDate: (Long) -> Unit,
     onLongPressDate: (Long) -> Unit,
     onOpenAdvances: () -> Unit,
-    onOpenExportBackup: () -> Unit
+    onOpenExportBackup: () -> Unit,
+    onOpenUpdateDialog: () -> Unit
 ) {
     val colors = LocalHazriColors.current
     val hideSalary = settings.hideSalaryMode
@@ -106,6 +111,9 @@ fun DashboardScreen(
     val isHindi = currentLocale.startsWith("hi")
 
     fun mask(amount: Double): String = if (hideSalary) "••••" else "₹${"%.2f".format(amount)}"
+
+    val presentDays = summary.fullDayCount + summary.halfDayCount
+    val avgDaily = if (presentDays > 0) summary.grossPay / presentDays else 0.0
 
     Column(
         modifier = Modifier
@@ -134,7 +142,7 @@ fun DashboardScreen(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = "FREE",
+                            text = "v${BuildConfig.VERSION_NAME}",
                             style = MaterialTheme.typography.labelSmall,
                             color = StatusColors.FullDay,
                             fontWeight = FontWeight.Bold,
@@ -179,6 +187,43 @@ fun DashboardScreen(
                         contentDescription = stringResource(R.string.settings),
                         tint = colors.textPrimary
                     )
+                }
+            }
+        }
+
+        // In-App Update Banner when newer version exists
+        if (availableUpdate != null) {
+            Spacer(modifier = Modifier.height(6.dp))
+            LayeredContainer(
+                backgroundColor = StatusColors.FullDay.copy(alpha = 0.14f),
+                borderColor = StatusColors.FullDay,
+                cornerRadius = 14.dp,
+                contentPadding = 10.dp,
+                modifier = Modifier.clickable(onClick = onOpenUpdateDialog)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = StatusColors.FullDay)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                text = "${stringResource(R.string.update_available_title)}: v${availableUpdate.versionName}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary
+                            )
+                            Text(
+                                text = stringResource(R.string.update_banner_tap),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = StatusColors.FullDay
+                            )
+                        }
+                    }
+                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = StatusColors.FullDay)
                 }
             }
         }
@@ -249,7 +294,19 @@ fun DashboardScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Quick Stats Strip (Present, OT, Avg/Day)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    StatChip(stringResource(R.string.present_days), "$presentDays", StatusColors.FullDay, Modifier.weight(1f))
+                    StatChip(stringResource(R.string.leaves), "${summary.leaveCount}", StatusColors.Leave, Modifier.weight(1f))
+                    StatChip(stringResource(R.string.avg_daily), if (hideSalary) "••••" else "₹${"%.0f".format(avgDaily)}", StatusColors.Overtime, Modifier.weight(1f))
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -280,6 +337,25 @@ fun DashboardScreen(
                             BreakdownRow(stringResource(R.string.ot_pay), mask(summary.otPayTotal), StatusColors.Overtime)
                             BreakdownRow(stringResource(R.string.leaves), "${summary.leaveCount}", StatusColors.Leave)
                             BreakdownRow(stringResource(R.string.advances_udhaar), "-${mask(summary.totalAdvances)}", StatusColors.Leave)
+
+                            // Proportional Earnings Bar
+                            val totalEarnings = (summary.fullDayPayTotal + summary.halfDayPayTotal + summary.otPayTotal).coerceAtLeast(1.0)
+                            val fullRatio = (summary.fullDayPayTotal / totalEarnings).toFloat().coerceIn(0f, 1f)
+                            val halfRatio = (summary.halfDayPayTotal / totalEarnings).toFloat().coerceIn(0f, 1f)
+                            val otRatio = (summary.otPayTotal / totalEarnings).toFloat().coerceIn(0f, 1f)
+                            if (summary.grossPay > 0.0) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(8.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                ) {
+                                    if (fullRatio > 0f) Box(Modifier.weight(fullRatio).height(8.dp).background(StatusColors.FullDay))
+                                    if (halfRatio > 0f) Box(Modifier.weight(halfRatio).height(8.dp).background(StatusColors.HalfDay))
+                                    if (otRatio > 0f) Box(Modifier.weight(otRatio).height(8.dp).background(StatusColors.Overtime))
+                                }
+                            }
                         }
                     }
                 }
@@ -553,6 +629,24 @@ private fun QuickActionTile(
                 maxLines = 1,
                 textAlign = TextAlign.Center
             )
+        }
+    }
+}
+
+@Composable
+private fun StatChip(label: String, value: String, tint: Color, modifier: Modifier = Modifier) {
+    val colors = LocalHazriColors.current
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(10.dp),
+        color = colors.innerTile
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 6.dp, horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tint, maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = colors.textSecondary, maxLines = 1)
         }
     }
 }

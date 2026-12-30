@@ -16,6 +16,8 @@ import com.starboyzind.hazripro.domain.SalaryCalculator
 import com.starboyzind.hazripro.notifications.ReminderScheduler
 import com.starboyzind.hazripro.pdf.PdfExporter
 import com.starboyzind.hazripro.security.SecureStorage
+import com.starboyzind.hazripro.update.AppUpdateInfo
+import com.starboyzind.hazripro.update.UpdateManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,11 +68,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         SalaryCalculator.summarizeMonth(recs.values.toList(), advs)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), MonthlySummary())
 
+    private val _welcomeSeen = MutableStateFlow(secureStorage.isWelcomeSeen())
+    val welcomeSeen: StateFlow<Boolean> = _welcomeSeen.asStateFlow()
+
     private val _termsAccepted = MutableStateFlow(secureStorage.isTermsAccepted())
     val termsAccepted: StateFlow<Boolean> = _termsAccepted.asStateFlow()
 
     private val _isLocked = MutableStateFlow(false)
     val isLocked: StateFlow<Boolean> = _isLocked.asStateFlow()
+
+    private val _availableUpdate = MutableStateFlow<AppUpdateInfo?>(null)
+    val availableUpdate: StateFlow<AppUpdateInfo?> = _availableUpdate.asStateFlow()
+
+    private val _isCheckingUpdate = MutableStateFlow(false)
+    val isCheckingUpdate: StateFlow<Boolean> = _isCheckingUpdate.asStateFlow()
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
@@ -83,6 +94,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _isLocked.value = true
             }
         }
+        checkForUpdates()
+    }
+
+    fun markWelcomeSeen() {
+        secureStorage.setWelcomeSeen(true)
+        _welcomeSeen.value = true
+    }
+
+    fun checkForUpdates(onResult: ((Boolean) -> Unit)? = null) {
+        viewModelScope.launch {
+            _isCheckingUpdate.value = true
+            val info = UpdateManager.checkForUpdate()
+            _availableUpdate.value = info
+            _isCheckingUpdate.value = false
+            onResult?.invoke(info != null)
+        }
+    }
+
+    fun dismissUpdate() {
+        _availableUpdate.value = null
     }
 
     fun acceptTerms() {

@@ -73,6 +73,19 @@ class SecureStorage(context: Context) {
         }
     }
 
+    fun isWelcomeSeen(): Boolean {
+        val raw = prefs.getString(KEY_WELCOME, null) ?: return false
+        return decrypt(raw) == "seen_v2"
+    }
+
+    fun setWelcomeSeen(seen: Boolean) {
+        if (seen) {
+            prefs.edit().putString(KEY_WELCOME, encrypt("seen_v2")).apply()
+        } else {
+            prefs.edit().remove(KEY_WELCOME).apply()
+        }
+    }
+
     fun isTermsAccepted(): Boolean {
         val raw = prefs.getString(KEY_TERMS, null) ?: return false
         return decrypt(raw) == "accepted_v1"
@@ -115,6 +128,7 @@ class SecureStorage(context: Context) {
         private const val KEY_ALIAS = "hazri_pro_master_key_v1"
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
 
+        private const val KEY_WELCOME = "enc_welcome"
         private const val KEY_TERMS = "enc_terms"
         private const val KEY_PIN_HASH = "enc_pin_hash"
     }

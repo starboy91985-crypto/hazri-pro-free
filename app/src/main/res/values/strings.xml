@@ -133,4 +133,31 @@
     <string name="use_biometric">Use Fingerprint / Face</string>
     <string name="enter_pin">Enter 4-Digit PIN</string>
     <string name="wrong_pin">Incorrect PIN</string>
+
+    <!-- v2.0.0 Loading, Welcome, Home Stats & In-App Updates -->
+    <string name="loading_subtitle">Initializing encrypted vault &amp; attendance engine…</string>
+    <string name="skip">Skip</string>
+    <string name="next_btn">Next</string>
+    <string name="back_btn">Back</string>
+    <string name="get_started">Get Started</string>
+    <string name="welcome_title_1">Smart Shift &amp; Calendar</string>
+    <string name="welcome_desc_1">Log daily In-Time, Out-Time, and overnight shifts with automatic color-blended attendance statuses and notes.</string>
+    <string name="welcome_title_2">Auto Salary &amp; OT Engine</string>
+    <string name="welcome_desc_2">Separate calculation for Full Day, Half Day, Overtime, and Advances/Udhaar rolling cleanly into Net Payable Salary.</string>
+    <string name="welcome_title_3">A4 PDF &amp; AES-256-GCM Vault</string>
+    <string name="welcome_desc_3">Export branded A4 PDFs for free, protect privacy with FLAG_SECURE &amp; Biometric Lock, and save encrypted backups.</string>
+    <string name="welcome_title_4">Fast &amp; In-App Updates</string>
+    <string name="welcome_desc_4">100% free, zero ads, bilingual Hindi/English UI, and automatic in-app update alerts whenever a new version ships.</string>
+    <string name="present_days">Present</string>
+    <string name="avg_daily">Avg/Day</string>
+    <string name="update_available_title">Update Available</string>
+    <string name="whats_new">What\'s New</string>
+    <string name="update_default_notes">Performance improvements, UI enhancements, and bug fixes.</string>
+    <string name="download_update">Download Update</string>
+    <string name="later">Later</string>
+    <string name="check_updates">Check for Updates</string>
+    <string name="checking_updates">Checking…</string>
+    <string name="up_to_date">You are on the latest version!</string>
+    <string name="view_welcome">View Welcome Guide</string>
+    <string name="update_banner_tap">Tap to view &amp; download</string>
 </resources>

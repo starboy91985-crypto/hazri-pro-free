@@ -24,13 +24,16 @@ import com.starboyzind.hazripro.data.model.AttendanceStatus
 import com.starboyzind.hazripro.data.model.ThemeMode
 import com.starboyzind.hazripro.ui.MainViewModel
 import com.starboyzind.hazripro.ui.screens.DashboardScreen
+import com.starboyzind.hazripro.ui.screens.LoadingScreen
 import com.starboyzind.hazripro.ui.screens.LockScreen
 import com.starboyzind.hazripro.ui.screens.SettingsScreen
 import com.starboyzind.hazripro.ui.screens.TermsScreen
+import com.starboyzind.hazripro.ui.screens.WelcomeScreen
 import com.starboyzind.hazripro.ui.sheets.AdvanceSheet
 import com.starboyzind.hazripro.ui.sheets.DateDetailSheet
 import com.starboyzind.hazripro.ui.sheets.ExportBackupSheet
 import com.starboyzind.hazripro.ui.sheets.QuickEntrySheet
+import com.starboyzind.hazripro.ui.sheets.UpdateDialog
 import com.starboyzind.hazripro.ui.theme.HazriProTheme
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -97,17 +100,23 @@ class MainActivity : AppCompatActivity() {
             val monthRecords by viewModel.monthRecords.collectAsStateWithLifecycle()
             val monthAdvances by viewModel.monthAdvances.collectAsStateWithLifecycle()
             val summary by viewModel.monthlySummary.collectAsStateWithLifecycle()
+            val welcomeSeen by viewModel.welcomeSeen.collectAsStateWithLifecycle()
             val termsAccepted by viewModel.termsAccepted.collectAsStateWithLifecycle()
             val isLocked by viewModel.isLocked.collectAsStateWithLifecycle()
+            val availableUpdate by viewModel.availableUpdate.collectAsStateWithLifecycle()
+            val isCheckingUpdate by viewModel.isCheckingUpdate.collectAsStateWithLifecycle()
 
             val scope = rememberCoroutineScope()
 
+            var isSplashLoading by remember { mutableStateOf(true) }
+            var showWelcomeFromSettings by remember { mutableStateOf(false) }
             var showSettings by remember { mutableStateOf(false) }
             var showTermsFromSettings by remember { mutableStateOf(false) }
             var quickEntryEpoch by remember { mutableStateOf<Long?>(null) }
             var detailEpoch by remember { mutableStateOf<Long?>(null) }
             var showAdvancesSheet by remember { mutableStateOf(false) }
             var showExportBackupSheet by remember { mutableStateOf(false) }
+            var showUpdateDialog by remember { mutableStateOf(false) }
 
             HazriProTheme(themeMode = ThemeMode.fromKey(settings.themeMode)) {
                 Box(
@@ -116,6 +125,17 @@ class MainActivity : AppCompatActivity() {
                         .safeDrawingPadding()
                 ) {
                     when {
+                        isSplashLoading -> {
+                            LoadingScreen(onFinished = { isSplashLoading = false })
+                        }
+                        !welcomeSeen || showWelcomeFromSettings -> {
+                            WelcomeScreen(
+                                onFinish = {
+                                    viewModel.markWelcomeSeen()
+                                    showWelcomeFromSettings = false
+                                }
+                            )
+                        }
                         !termsAccepted -> {
                             TermsScreen(onAgree = { viewModel.acceptTerms() })
                         }
@@ -136,7 +156,22 @@ class MainActivity : AppCompatActivity() {
                             SettingsScreen(
                                 settings = settings,
                                 secureStorage = viewModel.secureStorage,
+                                isCheckingUpdate = isCheckingUpdate,
                                 onUpdateSettings = viewModel::updateSettings,
+                                onCheckUpdates = {
+                                    viewModel.checkForUpdates { found ->
+                                        if (found) {
+                                            showUpdateDialog = true
+                                        } else {
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                getString(R.string.up_to_date),
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                    }
+                                },
+                                onOpenWelcome = { showWelcomeFromSettings = true },
                                 onOpenTerms = { showTermsFromSettings = true },
                                 onBack = { showSettings = false }
                             )
@@ -147,6 +182,7 @@ class MainActivity : AppCompatActivity() {
                                 settings = settings,
                                 records = monthRecords,
                                 summary = summary,
+                                availableUpdate = availableUpdate,
                                 onPreviousMonth = viewModel::previousMonth,
                                 onNextMonth = viewModel::nextMonth,
                                 onThemeChange = viewModel::setThemeMode,
@@ -155,9 +191,17 @@ class MainActivity : AppCompatActivity() {
                                 onTapDate = { epoch -> quickEntryEpoch = epoch },
                                 onLongPressDate = { epoch -> detailEpoch = epoch },
                                 onOpenAdvances = { showAdvancesSheet = true },
-                                onOpenExportBackup = { showExportBackupSheet = true }
+                                onOpenExportBackup = { showExportBackupSheet = true },
+                                onOpenUpdateDialog = { showUpdateDialog = true }
                             )
                         }
+                    }
+
+                    if (showUpdateDialog && availableUpdate != null) {
+                        UpdateDialog(
+                            updateInfo = availableUpdate!!,
+                            onDismiss = { showUpdateDialog = false }
+                        )
                     }
 
                     quickEntryEpoch?.let { epoch ->
